@@ -5,21 +5,26 @@
 
   <meta charset="UTF-8">
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
-  <title>Abanoub & Sandra | Wedding Invitation</title>
+  <title>Abanoub & Sandra | Wedding</title>
 
 
   <!-- Google Fonts -->
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap"
     rel="stylesheet">
 
 
   <style>
+    /* =================================================
+       GLOBAL
+       ================================================= */
 
     * {
       box-sizing: border-box;
@@ -28,30 +33,37 @@
 
     html {
       scroll-behavior: smooth;
+      background: #f8f5f0;
     }
 
 
     body {
       margin: 0;
+
       color: #4d4038;
+
       background: #f8f5f0;
+
       font-family: 'Montserrat', sans-serif;
+
       font-weight: 300;
+
+      overflow-x: hidden;
     }
 
 
-    /* =====================================================
+    /* =================================================
        MUSIC
-       ===================================================== */
+       ================================================= */
 
     #weddingMusic {
       display: none;
     }
 
 
-    /* =====================================================
+    /* =================================================
        OPENING SCREEN
-       ===================================================== */
+       ================================================= */
 
     #openingScreen {
 
@@ -60,51 +72,39 @@
       inset: 0;
 
       width: 100%;
-      height: 100dvh;
+      height: 100%;
 
       z-index: 99999;
 
-      background: #f8f5f0;
+      background:
+        radial-gradient(circle at 50% 45%,
+          rgba(255, 255, 255, .95),
+          transparent 42%),
+        #f8f5f0;
 
       display: flex;
 
       align-items: center;
+
       justify-content: center;
 
       text-align: center;
 
       cursor: pointer;
 
-      overflow: hidden;
-
-      transition: opacity 0.6s ease;
-
-      /*
-        Prevent iPhone Safari from trying
-        to scroll the opening screen.
-      */
-      touch-action: manipulation;
+      transition:
+        opacity .9s ease,
+        visibility .9s ease;
     }
 
 
-    #openingScreen.hidden {
+    #openingScreen.opened {
 
       opacity: 0;
 
+      visibility: hidden;
+
       pointer-events: none;
-    }
-
-
-    /*
-      IMPORTANT:
-
-      Once the fade finishes, the opening
-      screen is completely removed.
-    */
-
-    #openingScreen.removed {
-
-      display: none !important;
     }
 
 
@@ -118,21 +118,26 @@
 
       justify-content: center;
 
-      width: 100%;
+      transform: translateY(-10px);
     }
 
 
-    /* =====================================================
+    /* =================================================
        ENVELOPE
-       ===================================================== */
+       ================================================= */
 
     .envelope-wrapper {
 
       position: relative;
 
-      transition:
-        transform 0.8s ease,
-        opacity 0.8s ease;
+      width: 270px;
+
+      height: 190px;
+
+      perspective: 1000px;
+
+      filter:
+        drop-shadow(0 18px 25px rgba(77, 64, 56, .12));
     }
 
 
@@ -140,24 +145,137 @@
 
       position: relative;
 
-      width: 170px;
+      width: 270px;
 
-      height: 115px;
+      height: 175px;
 
       background: #fffdf9;
 
-      border: 1px solid #b6a596;
+      border: 1px solid #cdbfb2;
 
-      box-shadow:
-        0 8px 25px rgba(77, 64, 56, .08);
+      overflow: visible;
+
+      transform-style: preserve-3d;
 
       transition:
-        transform 0.8s ease;
+        transform .9s cubic-bezier(.2, .8, .2, 1),
+        opacity .8s ease;
     }
 
 
     /*
-      Envelope diagonal folds
+      IMPORTANT:
+      The old linear-gradient was creating the
+      unwanted lines at the BOTTOM.
+
+      We are NOT using those gradients anymore.
+    */
+
+
+    /* =================================================
+       ENVELOPE TOP FLAP
+       ================================================= */
+
+    .envelope-flap {
+
+      position: absolute;
+
+      top: -1px;
+
+      left: -1px;
+
+      width: calc(100% + 2px);
+
+      height: 105px;
+
+      background:
+        linear-gradient(145deg,
+          #fffefa 0%,
+          #fdf9f3 55%,
+          #f7f0e8 100%);
+
+      border-top: 1px solid #cdbfb2;
+
+      border-left: 1px solid #cdbfb2;
+
+      border-right: 1px solid #cdbfb2;
+
+      /*
+        Proper envelope flap:
+        starts at the two TOP corners
+        and meets in the CENTER.
+      */
+
+      clip-path: polygon(0 0,
+          50% 100%,
+          100% 0);
+
+      z-index: 5;
+
+      transform-origin: top center;
+
+      transition:
+        transform 1s cubic-bezier(.2, .75, .2, 1),
+        opacity .7s ease;
+    }
+
+
+    /*
+      Subtle fold lines ONLY on the top flap.
+      These cannot appear at the bottom.
+    */
+
+    .envelope-flap::before,
+    .envelope-flap::after {
+
+      content: "";
+
+      position: absolute;
+
+      top: 0;
+
+      width: 1px;
+
+      height: 115px;
+
+      background:
+        linear-gradient(to bottom,
+          rgba(182, 165, 150, .7),
+          rgba(182, 165, 150, 0));
+
+      z-index: 6;
+    }
+
+
+    .envelope-flap::before {
+
+      left: 0;
+
+      transform-origin: top left;
+
+      transform: rotate(31deg);
+    }
+
+
+    .envelope-flap::after {
+
+      right: 0;
+
+      transform-origin: top right;
+
+      transform: rotate(-31deg);
+    }
+
+
+    /* =================================================
+       ENVELOPE BOTTOM / SIDE FOLDS
+       ================================================= */
+
+    /*
+      These are deliberately extremely subtle and
+      stay BELOW the wax.
+
+      They are NOT drawn as gradients anymore.
     */
 
     .envelope::before {
@@ -167,245 +285,258 @@
       position: absolute;
 
       left: 0;
+
       top: 0;
 
       width: 100%;
+
       height: 100%;
 
-      background:
+      pointer-events: none;
 
-        linear-gradient(
-          35deg,
-          transparent 49.5%,
-          #b6a596 50%,
-          transparent 50.5%
-        ),
+      z-index: 1;
 
-        linear-gradient(
-          -35deg,
-          transparent 49.5%,
-          #b6a596 50%,
-          transparent 50.5%
-        );
+      background: transparent;
     }
 
 
-    /*
-      Envelope flap
-    */
+    .envelope::after {
 
-    .envelope-flap {
+      content: "";
 
       position: absolute;
 
-      top: -1px;
-      left: -1px;
+      left: 50%;
 
-      width: calc(100% + 2px);
+      top: 0;
 
-      height: 65px;
+      width: 1px;
 
-      background: #fffdf9;
+      height: 1px;
 
-      border-left: 1px solid #b6a596;
-      border-top: 1px solid #b6a596;
-      border-right: 1px solid #b6a596;
-
-      clip-path:
-        polygon(
-          0 0,
-          50% 100%,
-          100% 0
-        );
-
-      z-index: 2;
-
-      transform-origin: top center;
-
-      transition:
-        transform 0.8s ease;
+      background: transparent;
     }
 
 
-    /* =====================================================
+    /* =================================================
        WAX SEAL
-       ===================================================== */
+       ================================================= */
 
     .wax-seal {
 
       position: absolute;
 
       left: 50%;
-      top: 50%;
 
-      transform:
-        translate(-50%, -50%);
+      top: 48px;
 
-      width: 42px;
-      height: 42px;
+      transform: translateX(-50%);
+
+      width: 76px;
+
+      height: 76px;
 
       border-radius: 50%;
 
-      background: #8f5d57;
+      /*
+        BRIGHT NUDE / CHAMPAGNE WAX
+      */
 
-      border: 2px solid #794b46;
+      background:
+        radial-gradient(circle at 32% 28%,
+          #f7ddd0 0%,
+          #efc9b9 30%,
+          #dfb09f 65%,
+          #cf9b8a 100%);
+
+      border: 2px solid rgba(255, 255, 255, .55);
 
       box-shadow:
-        0 3px 8px rgba(77, 64, 56, .15);
+        0 7px 15px rgba(126, 91, 76, .20),
+        inset 0 2px 4px rgba(255, 255, 255, .55),
+        inset 0 -4px 7px rgba(151, 100, 82, .16);
 
-      z-index: 5;
+      z-index: 20;
 
       display: flex;
 
       align-items: center;
+
       justify-content: center;
 
+      overflow: hidden;
+
       transition:
-        opacity 0.45s ease,
-        transform 0.6s ease;
+        transform .8s ease,
+        opacity .5s ease;
     }
 
 
-    .wax-initials {
+    /*
+      Small irregular wax texture
+    */
 
-      font-family:
-        'Cormorant Garamond',
-        serif;
+    .wax-seal::before {
 
-      font-size: 17px;
+      content: "";
 
-      font-weight: 600;
+      position: absolute;
 
-      color: #f8f5f0;
+      inset: 5px;
 
-      letter-spacing: -1px;
+      border-radius: 50%;
 
-      line-height: 1;
+      border: 1px solid rgba(255, 255, 255, .35);
+
+      box-shadow:
+        inset 1px 1px 3px rgba(255, 255, 255, .35),
+        inset -2px -2px 4px rgba(139, 88, 72, .10);
+
+      pointer-events: none;
+    }
+
+
+    /*
+      YOUR ACTUAL LOGO
+      instead of typed "SA"
+    */
+
+    .wax-seal img {
+
+      position: relative;
+
+      z-index: 2;
+
+      width: 48px;
+
+      height: 48px;
+
+      object-fit: contain;
 
       /*
-        Makes the initials visually
-        similar to the invitation typography.
+        Makes the logo visible on the nude wax
+        while preserving the actual logo image.
       */
+
+      filter:
+        brightness(.65) contrast(1.15);
     }
 
 
-    /* =====================================================
-       OPEN TEXT
-       ===================================================== */
-
-    .open-text {
-
-      margin-top: 28px;
-
-      font-family:
-        'Montserrat',
-        sans-serif;
-
-      font-size: 9px;
-
-      letter-spacing: 4px;
-
-      text-transform: uppercase;
-
-      color: #76685e;
-
-      transition:
-        opacity 0.5s ease;
-    }
-
-
-    /* =====================================================
+    /* =================================================
        OPENING ANIMATION
-       ===================================================== */
+       ================================================= */
 
     #openingScreen.opening .envelope-flap {
 
       transform:
-        rotateX(180deg);
+        rotateX(-150deg);
+
+      opacity: .95;
     }
 
 
     #openingScreen.opening .wax-seal {
 
-      opacity: 0;
-
       transform:
-        translate(-50%, -50%)
-        scale(0.6);
-    }
-
-
-    #openingScreen.opening .envelope-wrapper {
-
-      transform:
-        translateY(-8px);
-    }
-
-
-    #openingScreen.opening .open-text {
+        translateX(-50%) translateY(8px) scale(.85);
 
       opacity: 0;
     }
 
 
-    /* =====================================================
+    #openingScreen.opening .envelope {
+
+      transform:
+        translateY(-8px) scale(1.03);
+
+      opacity: 0;
+    }
+
+
+    #openingScreen.opening .opening-content {
+
+      animation:
+        openingFade .9s ease forwards;
+    }
+
+
+    @keyframes openingFade {
+
+      0% {
+        transform: translateY(-10px) scale(1);
+      }
+
+      100% {
+        transform: translateY(-25px) scale(1.03);
+      }
+    }
+
+
+    /* =================================================
+       TAP TO OPEN
+       ================================================= */
+
+    .open-text {
+
+      margin-top: 28px;
+
+      font-family: 'Montserrat', sans-serif;
+
+      font-size: 10px;
+
+      letter-spacing: 5px;
+
+      text-transform: uppercase;
+
+      color: #9d8b80;
+
+      animation:
+        softPulse 2.4s ease-in-out infinite;
+    }
+
+
+    @keyframes softPulse {
+
+      0%,
+      100% {
+        opacity: .55;
+      }
+
+      50% {
+        opacity: 1;
+      }
+    }
+
+
+    /* =================================================
        HERO
-       ===================================================== */
+       ================================================= */
 
     .hero {
 
-      min-height: 100vh;
+      min-height: 100svh;
 
       display: flex;
 
       align-items: center;
+
       justify-content: center;
 
       text-align: center;
 
-      padding:
-        40px 20px;
+      padding: 70px 20px;
 
       background:
-
-        radial-gradient(
-          circle at 20% 20%,
+        radial-gradient(circle at 20% 20%,
           rgba(255, 255, 255, .8),
-          transparent 30%
-        ),
-
-        radial-gradient(
-          circle at 80% 70%,
+          transparent 30%),
+        radial-gradient(circle at 80% 70%,
           rgba(222, 210, 194, .35),
-          transparent 35%
-        ),
-
+          transparent 35%),
         #f8f5f0;
     }
 
-
-    /* =====================================================
-       LOGO
-       ===================================================== */
-
-    .hero-logo {
-
-      width: 60px;
-
-      height: 60px;
-
-      object-fit: contain;
-
-      display: block;
-
-      margin:
-        0 auto 12px;
-    }
-
-
-    /* =====================================================
-       HERO CARD
-       ===================================================== */
 
     .card {
 
@@ -413,8 +544,21 @@
 
       width: 100%;
 
-      padding:
-        55px 25px;
+      padding: 55px 25px;
+    }
+
+
+    .hero-logo {
+
+      width: 62px;
+
+      height: 62px;
+
+      object-fit: contain;
+
+      display: block;
+
+      margin: 0 auto 18px;
     }
 
 
@@ -424,7 +568,7 @@
 
       text-transform: uppercase;
 
-      font-size: 12px;
+      font-size: 11px;
     }
 
 
@@ -435,18 +579,13 @@
         serif;
 
       font-size:
-        clamp(
-          60px,
-          11vw,
-          110px
-        );
+        clamp(58px, 11vw, 110px);
 
       font-weight: 400;
 
       line-height: .85;
 
-      margin:
-        25px 0 18px;
+      margin: 25px 0 18px;
     }
 
 
@@ -456,8 +595,7 @@
 
       font-style: italic;
 
-      margin:
-        0 8px;
+      margin: 0 8px;
     }
 
 
@@ -471,8 +609,7 @@
 
       letter-spacing: 4px;
 
-      margin:
-        25px 0;
+      margin: 25px 0;
     }
 
 
@@ -484,8 +621,7 @@
 
       background: #b6a596;
 
-      margin:
-        28px auto;
+      margin: 28px auto;
     }
 
 
@@ -499,23 +635,21 @@
     }
 
 
-    /* =====================================================
-       SECTIONS
-       ===================================================== */
+    /* =================================================
+       GENERAL SECTIONS
+       ================================================= */
 
     section {
 
-      padding:
-        90px 22px;
+      padding: 90px 22px;
 
       text-align: center;
     }
 
 
-    section:nth-child(even) {
+    section:nth-of-type(even) {
 
-      background:
-        #fffdf9;
+      background: #fffdf9;
     }
 
 
@@ -529,8 +663,7 @@
 
       font-weight: 500;
 
-      margin:
-        0 0 15px;
+      margin: 0 0 15px;
     }
 
 
@@ -546,9 +679,140 @@
     }
 
 
-    /* =====================================================
+    /* =================================================
+       PHOTO SECTION
+       ================================================= */
+
+    .photos-section {
+
+      background: #fffdf9;
+    }
+
+
+    .photos-heading {
+
+      margin-bottom: 35px;
+    }
+
+
+    .photo-gallery {
+
+      width: 100%;
+
+      max-width: 900px;
+
+      margin: 0 auto;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 18px;
+
+      align-items: center;
+    }
+
+
+    .photo-card {
+
+      position: relative;
+
+      aspect-ratio: 3 / 4;
+
+      overflow: hidden;
+
+      background: #eee7df;
+
+      box-shadow:
+        0 12px 30px rgba(77, 64, 56, .10);
+
+      opacity: 0;
+
+      transform:
+        translateY(35px) scale(.96);
+
+      animation:
+        photoReveal .9s ease forwards;
+    }
+
+
+    .photo-card:nth-child(1) {
+      animation-delay: .1s;
+    }
+
+
+    .photo-card:nth-child(2) {
+      animation-delay: .3s;
+    }
+
+
+    .photo-card:nth-child(3) {
+      animation-delay: .5s;
+    }
+
+
+    .photo-card img {
+
+      width: 100%;
+
+      height: 100%;
+
+      object-fit: cover;
+
+      display: block;
+
+      transition:
+        transform 1s ease;
+    }
+
+
+    .photo-card:hover img {
+
+      transform: scale(1.05);
+    }
+
+
+    @keyframes photoReveal {
+
+      from {
+
+        opacity: 0;
+
+        transform:
+          translateY(35px) scale(.96);
+      }
+
+      to {
+
+        opacity: 1;
+
+        transform:
+          translateY(0) scale(1);
+      }
+    }
+
+
+    .photo-caption {
+
+      margin:
+        30px auto 0;
+
+      font-family:
+        'Cormorant Garamond',
+        serif;
+
+      font-size: 24px;
+
+      font-style: italic;
+
+      color: #76685e;
+    }
+
+
+    /* =================================================
        EVENTS
-       ===================================================== */
+       ================================================= */
 
     .events {
 
@@ -566,11 +830,9 @@
 
       width: 330px;
 
-      padding:
-        35px 25px;
+      padding: 35px 25px;
 
-      border:
-        1px solid #ddd2c7;
+      border: 1px solid #ddd2c7;
 
       background:
         rgba(255, 255, 255, .55);
@@ -595,8 +857,7 @@
 
       font-size: 28px;
 
-      margin:
-        10px 0;
+      margin: 10px 0;
     }
 
 
@@ -612,21 +873,15 @@
     }
 
 
-    /* =====================================================
-       BUTTONS
-       ===================================================== */
-
     .btn {
 
       display: inline-block;
 
       margin-top: 22px;
 
-      padding:
-        12px 22px;
+      padding: 12px 22px;
 
-      border:
-        1px solid #9e8d7d;
+      border: 1px solid #9e8d7d;
 
       color: #5c4e45;
 
@@ -637,19 +892,22 @@
       letter-spacing: 2px;
 
       text-transform: uppercase;
+
+      transition:
+        background .3s ease,
+        color .3s ease;
     }
 
 
     .btn:hover {
 
-      background:
-        #eee7df;
+      background: #eee7df;
     }
 
 
-    /* =====================================================
+    /* =================================================
        COUNTDOWN
-       ===================================================== */
+       ================================================= */
 
     .countdown {
 
@@ -657,25 +915,37 @@
         'Cormorant Garamond',
         serif;
 
-      font-size: 34px;
+      font-size: clamp(22px, 5vw, 30px);
 
-      letter-spacing: 2px;
+      letter-spacing: 1px;
+
+      white-space: nowrap;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      gap: 3px;
+
+      width: 100%;
+
+      overflow: hidden;
     }
 
 
-    /* =====================================================
+    /* =================================================
        FOOTER
-       ===================================================== */
+       ================================================= */
 
     footer {
 
-      padding:
-        60px 20px;
+      padding: 60px 20px;
 
       text-align: center;
 
-      background:
-        #eee7df;
+      background: #eee7df;
     }
 
 
@@ -695,21 +965,139 @@
 
       max-width: 600px;
 
-      margin:
-        20px auto;
+      margin: 20px auto;
     }
 
 
-    /* =====================================================
+    /* =================================================
        MOBILE
-       ===================================================== */
+       ================================================= */
 
     @media (max-width: 600px) {
+
+
+      .envelope-wrapper {
+
+        width: 235px;
+
+        height: 170px;
+      }
+
+
+      .envelope {
+
+        width: 235px;
+
+        height: 155px;
+      }
+
+
+      .envelope-flap {
+
+        height: 92px;
+      }
+
+
+      .wax-seal {
+
+        width: 68px;
+
+        height: 68px;
+
+        top: 43px;
+      }
+
+
+      .wax-seal img {
+
+        width: 43px;
+
+        height: 43px;
+      }
+
+
+      .open-text {
+
+        margin-top: 22px;
+
+        font-size: 9px;
+
+        letter-spacing: 4px;
+      }
+
+
+      .hero {
+
+        min-height: 100svh;
+
+        padding:
+          50px 18px;
+      }
+
+
+      .card {
+
+        padding:
+          40px 15px;
+      }
+
+
+      h1 {
+
+        font-size:
+          clamp(52px, 16vw, 80px);
+      }
+
+
+      .date {
+
+        font-size: 25px;
+
+        letter-spacing: 3px;
+      }
+
+
+      .intro {
+
+        font-size: 11px;
+
+        letter-spacing: 1.5px;
+      }
+
 
       section {
 
         padding:
-          65px 18px;
+          70px 18px;
+      }
+
+
+      h2 {
+
+        font-size: 40px;
+      }
+
+
+      .photo-gallery {
+
+        gap: 8px;
+
+        max-width: 100%;
+      }
+
+
+      .photo-card {
+
+        aspect-ratio: 3 / 4;
+
+        box-shadow:
+          0 7px 18px rgba(77, 64, 56, .10);
+      }
+
+
+      .photo-caption {
+
+        font-size: 21px;
       }
 
 
@@ -719,26 +1107,48 @@
       }
 
 
-      .envelope {
+      .countdown {
 
-        width: 170px;
+        font-size: 21px;
 
-        height: 115px;
+        letter-spacing: 0;
+
+        gap: 1px;
       }
 
 
-      h1 {
+      footer h2 {
 
-        font-size:
-          clamp(
-            55px,
-            17vw,
-            85px
-          );
+        font-size: 34px;
       }
+
     }
 
 
+    /* =================================================
+       VERY SMALL PHONES
+       ================================================= */
+
+    @media (max-width: 360px) {
+
+      .countdown {
+
+        font-size: 18px;
+      }
+
+
+      .photo-gallery {
+
+        gap: 5px;
+      }
+
+
+      .envelope-wrapper {
+
+        transform: scale(.92);
+      }
+
+    }
   </style>
 
 </head>
@@ -747,29 +1157,21 @@
 <body>
 
 
-  <!-- =====================================================
+  <!-- =================================================
        BACKGROUND MUSIC
+       ================================================= -->
 
-       This is invisible.
-       It starts when the user taps the envelope.
-       ===================================================== -->
+  <audio id="weddingMusic" preload="auto" playsinline>
 
-  <audio
-    id="weddingMusic"
-    preload="auto"
-    loop>
-
-    <source
-      src="wedding_song.mp3"
-      type="audio/mpeg">
+    <source src="wedding_song.mp3" type="audio/mpeg">
 
   </audio>
 
 
 
-  <!-- =====================================================
-       ENVELOPE OPENING SCREEN
-       ===================================================== -->
+  <!-- =================================================
+       OPENING ENVELOPE
+       ================================================= -->
 
   <div id="openingScreen">
 
@@ -787,11 +1189,11 @@
           </div>
 
 
+          <!-- REAL WEDDING LOGO -->
+
           <div class="wax-seal">
 
-            <span class="wax-initials">
-              SA
-            </span>
+            <img src="wedding_logo.png" alt="SA">
 
           </div>
 
@@ -803,7 +1205,9 @@
 
 
       <div class="open-text">
+
         Tap to open
+
       </div>
 
 
@@ -814,235 +1218,88 @@
 
 
 
-  <!-- =====================================================
-       MAIN INVITATION
-       ===================================================== -->
+  <!-- =================================================
+       HERO
+       ================================================= -->
 
-  <main>
-
-
-    <!-- HERO -->
-
-    <section class="hero">
+  <section class="hero">
 
 
-      <div class="card">
+    <div class="card">
 
 
-        <img
-          src="wedding_logo.png"
-          class="hero-logo"
-          alt="SA">
+      <img src="wedding_logo.png" class="hero-logo" alt="SA">
 
 
-        <div class="small">
+      <div class="small">
 
-          Together with their families
-
-        </div>
-
-
-        <h1>
-
-          Abanoub
-
-          <span class="amp">
-            &amp;
-          </span>
-
-          Sandra
-
-        </h1>
-
-
-        <div class="line">
-        </div>
-
-
-        <div class="date">
-
-          29 · 08 · 2026
-
-        </div>
-
-
-        <p class="intro">
-
-          JOYFULLY INVITE YOU TO CELEBRATE
-          <br>
-
-          THE BEGINNING OF THEIR FOREVER
-
-        </p>
-
+        Together with their families
 
       </div>
 
 
-    </section>
+      <h1>
+
+        Abanoub
+
+        <span class="amp">
+          &amp;
+        </span>
+
+        Sandra
+
+      </h1>
+
+
+      <div class="line">
+      </div>
+
+
+      <div class="date">
+
+        29 · 08 · 2026
+
+      </div>
+
+
+      <p class="intro">
+
+        JOYFULLY INVITE YOU TO CELEBRATE
+
+        <br>
+
+        THE BEGINNING OF THEIR FOREVER
+
+      </p>
+
+
+    </div>
+
+
+  </section>
 
 
 
-    <!-- =================================================
-         WEDDING DAY
-         ================================================= -->
+  <!-- =================================================
+       OUR STORY / PHOTOS
+       ================================================= -->
 
-    <section>
+  <section class="photos-section">
+
+
+    <div class="photos-heading">
+
+
+      <div class="small">
+
+        A little glimpse of us
+
+      </div>
 
 
       <h2>
 
-        Our Wedding Day
-
-      </h2>
-
-
-      <div class="subtitle">
-
-        Saturday · 29 August 2026
-
-      </div>
-
-
-      <div class="events">
-
-
-        <!-- CHURCH -->
-
-        <div class="event">
-
-
-          <div class="time">
-
-            6:30 PM
-
-          </div>
-
-
-          <div class="place">
-
-            Wedding Ceremony
-
-          </div>
-
-
-          <div class="address">
-
-            St. Mary Church, Maraashly
-            <br>
-
-            Zamalek, Cairo
-
-          </div>
-
-
-          <a
-            class="btn"
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://maps.app.goo.gl/3K4YiD81AEA7aZye7?g_st=iw">
-
-            View Location
-
-          </a>
-
-
-        </div>
-
-
-
-        <!-- RECEPTION -->
-
-        <div class="event">
-
-
-          <div class="time">
-
-            8:00 PM
-
-          </div>
-
-
-          <div class="place">
-
-            Wedding Celebration
-
-          </div>
-
-
-          <div class="address">
-
-            Police Officers Club
-            <br>
-
-            Al Borg, Zamalek, Cairo
-
-          </div>
-
-
-          <a
-            class="btn"
-            target="_blank"
-            rel="noopener noreferrer"
-            href="https://maps.app.goo.gl/gF9mvnfZWHD5pfDc8">
-
-            View Location
-
-          </a>
-
-
-        </div>
-
-
-      </div>
-
-
-    </section>
-
-
-
-    <!-- =================================================
-         COUNTDOWN
-         ================================================= -->
-
-    <section>
-
-
-      <h2>
-
-        Counting Down
-
-      </h2>
-
-
-      <div class="subtitle">
-
-        Until we say “I do”
-
-      </div>
-
-
-      <div
-        id="countdown"
-        class="countdown">
-
-      </div>
-
-
-    </section>
-
-
-
-    <!-- =================================================
-         FOOTER
-         ================================================= -->
-
-    <footer>
-
-
-      <h2>
-
-        We can't wait to celebrate with you
+        Our Story
 
       </h2>
 
@@ -1051,158 +1308,304 @@
       </div>
 
 
-      <p class="note">
-
-        Abanoub &amp; Sandra · 29 August 2026
-        <br>
-
-        With love, laughter, and happily ever after.
-
-      </p>
+    </div>
 
 
-    </footer>
+    <div class="photo-gallery">
 
 
-  </main>
+      <div class="photo-card">
+
+        <img src="photo1.jpeg" alt="Abanoub and Sandra">
+
+      </div>
+
+
+      <div class="photo-card">
+
+        <img src="photo2.jpeg" alt="Abanoub and Sandra">
+
+      </div>
+
+
+      <div class="photo-card">
+
+        <img src="photo3.jpeg" alt="Abanoub and Sandra">
+
+      </div>
+
+
+    </div>
+
+
+    <p class="photo-caption">
+
+      Two hearts, one beautiful journey.
+
+    </p>
+
+
+  </section>
 
 
 
-  <!-- =====================================================
+  <!-- =================================================
+       WEDDING DAY
+       ================================================= -->
+
+  <section>
+
+
+    <h2>
+
+      Our Wedding Day
+
+    </h2>
+
+
+    <div class="subtitle">
+
+      Saturday · 29 August 2026
+
+    </div>
+
+
+    <div class="events">
+
+
+      <!-- CHURCH -->
+
+      <div class="event">
+
+
+        <div class="time">
+
+          6:30 PM
+
+        </div>
+
+
+        <div class="place">
+
+          Wedding Ceremony
+
+        </div>
+
+
+        <div class="address">
+
+          St. Mary Church, Maraashly
+
+          <br>
+
+          Zamalek, Cairo
+
+        </div>
+
+
+        <a class="btn" target="_blank" rel="noopener noreferrer"
+          href="https://maps.app.goo.gl/3K4YiD81AEA7aZye7?g_st=iw">
+
+          View Location
+
+        </a>
+
+
+      </div>
+
+
+
+      <!-- RECEPTION -->
+
+      <div class="event">
+
+
+        <div class="time">
+
+          8:00 PM
+
+        </div>
+
+
+        <div class="place">
+
+          Wedding Celebration
+
+        </div>
+
+
+        <div class="address">
+
+          Police Officers Club
+
+          <br>
+
+          Al Borg, Zamalek, Cairo
+
+        </div>
+
+
+        <a class="btn" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/gF9mvnfZWHD5pfDc8">
+
+          View Location
+
+        </a>
+
+
+      </div>
+
+
+    </div>
+
+
+  </section>
+
+
+
+  <!-- =================================================
+       COUNTDOWN
+       ================================================= -->
+
+  <section>
+
+
+    <h2>
+
+      Counting Down
+
+    </h2>
+
+
+    <div class="subtitle">
+
+      Until we say “I do”
+
+    </div>
+
+
+    <div id="countdown" class="countdown">
+
+      0d · 0h · 0m · 0s
+
+    </div>
+
+
+  </section>
+
+
+
+  <!-- =================================================
+       FOOTER
+       ================================================= -->
+
+  <footer>
+
+
+    <h2>
+
+      We can't wait to celebrate with you
+
+    </h2>
+
+
+    <div class="line">
+    </div>
+
+
+    <p class="note">
+
+      Abanoub &amp; Sandra · 29 August 2026
+
+      <br>
+
+      With love, laughter, and happily ever after.
+
+    </p>
+
+
+  </footer>
+
+
+
+  <!-- =================================================
        JAVASCRIPT
-       ===================================================== -->
+       ================================================= -->
 
   <script>
 
 
-    /* =====================================================
-       MUSIC + ENVELOPE
-       ===================================================== */
+    /* =================================================
+       ENVELOPE + MUSIC
+       ================================================= */
 
+    const openingScreen =
+      document.getElementById("openingScreen");
 
     const music =
       document.getElementById("weddingMusic");
 
 
-    const openingScreen =
-      document.getElementById("openingScreen");
-
-
-    let invitationOpened = false;
+    let opened = false;
 
 
     function openInvitation() {
 
+      if (opened) return;
 
-      /*
-       * Prevent the function from running twice.
-       */
-
-      if (invitationOpened) {
-
-        return;
-
-      }
-
-
-      invitationOpened = true;
-
+      opened = true;
 
 
       /*
-       * START MUSIC IMMEDIATELY.
+        IMPORTANT:
 
-       * This happens directly inside the
-       * user's tap/click event.
+        play() happens DIRECTLY inside the
+        user's click/touch event.
 
-       * This is important for iPhone Safari.
-       */
+        This is important for iPhone Safari,
+        because Safari blocks audio that isn't
+        started from a user interaction.
+      */
 
-      music.volume = 0.35;
+      music.volume = 0.75;
 
-
-      const playPromise =
-        music.play();
+      const playPromise = music.play();
 
 
       if (playPromise !== undefined) {
 
-        playPromise
-          .then(() => {
+        playPromise.catch(function (error) {
 
-            console.log(
-              "Wedding music started."
-            );
+          console.log(
+            "Music could not autoplay:",
+            error
+          );
 
-          })
-          .catch((error) => {
-
-            console.log(
-              "Music could not start:",
-              error
-            );
-
-          });
+        });
 
       }
 
 
+      /* Start envelope animation */
 
-      /*
-       * Start envelope animation.
-       */
-
-      openingScreen.classList.add(
-        "opening"
-      );
-
+      openingScreen.classList.add("opening");
 
 
       /*
-       * After the envelope animation,
-       * fade away the entire opening screen.
-       */
+        Give the envelope animation time to
+        finish, then completely remove the
+        opening screen.
+      */
 
-      setTimeout(() => {
+      setTimeout(function () {
 
+        openingScreen.classList.add("opened");
 
-        openingScreen.classList.add(
-          "hidden"
-        );
+        document.body.style.overflow = "auto";
 
-
-      }, 900);
-
-
-
-      /*
-       * Completely REMOVE the opening
-       * screen from the document.
-
-       * This is the important iPhone fix.
-       */
-
-      setTimeout(() => {
-
-
-        openingScreen.classList.add(
-          "removed"
-        );
-
-
-      }, 1550);
-
+      }, 850);
 
     }
 
-
-
-    /*
-     * Listen for the actual user tap.
-
-     * "click" works on desktop,
-     * Android and iPhone.
-     */
 
     openingScreen.addEventListener(
       "click",
@@ -1210,39 +1613,49 @@
     );
 
 
+    openingScreen.addEventListener(
+      "touchend",
+      function (event) {
 
-    /* =====================================================
+        event.preventDefault();
+
+        openInvitation();
+
+      },
+      { passive: false }
+    );
+
+
+
+    /* =================================================
        COUNTDOWN
-       ===================================================== */
+       ================================================= */
+
+    const countdown =
+      document.getElementById("countdown");
 
 
-    const target =
+    const weddingDate =
       new Date(
         "2026-08-29T18:30:00+03:00"
       ).getTime();
-
-
-    const countdown =
-      document.getElementById(
-        "countdown"
-      );
 
 
     function updateCountdown() {
 
 
       const now =
-        Date.now();
+        new Date().getTime();
 
 
-      const difference =
-        target - now;
+      const distance =
+        weddingDate - now;
 
 
-      if (difference <= 0) {
+      if (distance <= 0) {
 
         countdown.textContent =
-          "Today is the day! ♡";
+          "Today is the day ♡";
 
         return;
 
@@ -1251,37 +1664,37 @@
 
       const days =
         Math.floor(
-          difference / 86400000
+          distance /
+          (1000 * 60 * 60 * 24)
         );
 
 
       const hours =
         Math.floor(
-          (difference % 86400000)
-          / 3600000
+          (distance %
+            (1000 * 60 * 60 * 24)) /
+          (1000 * 60 * 60)
         );
 
 
       const minutes =
         Math.floor(
-          (difference % 3600000)
-          / 60000
+          (distance %
+            (1000 * 60 * 60)) /
+          (1000 * 60)
         );
 
 
       const seconds =
         Math.floor(
-          (difference % 60000)
-          / 1000
+          (distance %
+            (1000 * 60)) /
+          1000
         );
 
 
       countdown.textContent =
-
-        `${days} days · ` +
-        `${hours} hours · ` +
-        `${minutes} minutes · ` +
-        `${seconds} seconds`;
+        `${days}d · ${hours}h · ${minutes}m · ${seconds}s`;
 
     }
 
