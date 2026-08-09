@@ -22,6 +22,7 @@
 
 
   <style>
+
     /* =================================================
        GLOBAL
        ================================================= */
@@ -200,15 +201,11 @@
 
       border-right: 1px solid #cdbfb2;
 
-      /*
-        Proper envelope flap:
-        starts at the two TOP corners
-        and meets in the CENTER.
-      */
-
-      clip-path: polygon(0 0,
-          50% 100%,
-          100% 0);
+      clip-path: polygon(
+        0 0,
+        50% 100%,
+        100% 0
+      );
 
       z-index: 5;
 
@@ -239,9 +236,11 @@
       height: 115px;
 
       background:
-        linear-gradient(to bottom,
+        linear-gradient(
+          to bottom,
           rgba(182, 165, 150, .7),
-          rgba(182, 165, 150, 0));
+          rgba(182, 165, 150, 0)
+        );
 
       z-index: 6;
     }
@@ -270,13 +269,6 @@
     /* =================================================
        ENVELOPE BOTTOM / SIDE FOLDS
        ================================================= */
-
-    /*
-      These are deliberately extremely subtle and
-      stay BELOW the wax.
-
-      They are NOT drawn as gradients anymore.
-    */
 
     .envelope::before {
 
@@ -338,16 +330,14 @@
 
       border-radius: 50%;
 
-      /*
-        BRIGHT NUDE / CHAMPAGNE WAX
-      */
-
       background:
-        radial-gradient(circle at 32% 28%,
+        radial-gradient(
+          circle at 32% 28%,
           #f7ddd0 0%,
           #efc9b9 30%,
           #dfb09f 65%,
-          #cf9b8a 100%);
+          #cf9b8a 100%
+        );
 
       border: 2px solid rgba(255, 255, 255, .55);
 
@@ -372,10 +362,6 @@
     }
 
 
-    /*
-      Small irregular wax texture
-    */
-
     .wax-seal::before {
 
       content: "";
@@ -396,11 +382,6 @@
     }
 
 
-    /*
-      YOUR ACTUAL LOGO
-      instead of typed "SA"
-    */
-
     .wax-seal img {
 
       position: relative;
@@ -412,11 +393,6 @@
       height: 48px;
 
       object-fit: contain;
-
-      /*
-        Makes the logo visible on the nude wax
-        while preserving the actual logo image.
-      */
 
       filter:
         brightness(.65) contrast(1.15);
@@ -528,12 +504,16 @@
       padding: 70px 20px;
 
       background:
-        radial-gradient(circle at 20% 20%,
+        radial-gradient(
+          circle at 20% 20%,
           rgba(255, 255, 255, .8),
-          transparent 30%),
-        radial-gradient(circle at 80% 70%,
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 80% 70%,
           rgba(222, 210, 194, .35),
-          transparent 35%),
+          transparent 35%
+        ),
         #f8f5f0;
     }
 
@@ -676,6 +656,125 @@
       text-transform: uppercase;
 
       margin-bottom: 45px;
+    }
+
+
+    /* =================================================
+       STORY SECTION
+       ================================================= */
+
+    .story-intro {
+
+      margin-bottom: 35px;
+    }
+
+
+    .story-label {
+
+      font-size: 11px;
+
+      letter-spacing: 5px;
+
+      text-transform: uppercase;
+
+      color: #8f7e72;
+    }
+
+
+    .childhood-story {
+
+      max-width: 850px;
+
+      margin: 0 auto 45px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 60px;
+    }
+
+
+    .childhood-photo {
+
+      width: 340px;
+
+      flex-shrink: 0;
+
+      padding: 10px;
+
+      background: #fff;
+
+      box-shadow:
+        0 15px 35px rgba(77, 64, 56, .14);
+
+      transform: rotate(-2deg);
+    }
+
+
+    .childhood-photo img {
+
+      width: 100%;
+
+      display: block;
+
+      aspect-ratio: 4 / 5;
+
+      object-fit: cover;
+    }
+
+
+    .childhood-copy {
+
+      text-align: left;
+
+      max-width: 380px;
+    }
+
+
+    .childhood-copy h3 {
+
+      font-family:
+        'Cormorant Garamond',
+        serif;
+
+      font-size: 48px;
+
+      font-weight: 400;
+
+      line-height: 1.05;
+
+      margin: 0;
+
+      color: #4d4038;
+    }
+
+
+    .grown-up-line {
+
+      max-width: 650px;
+
+      margin: 0 auto 45px;
+
+      font-family:
+        'Cormorant Garamond',
+        serif;
+
+      font-size: 25px;
+
+      font-style: italic;
+
+      line-height: 1.5;
+
+      color: #76685e;
+    }
+
+
+    .grown-up-line p {
+
+      margin: 0 0 5px;
     }
 
 
@@ -915,7 +1014,7 @@
         'Cormorant Garamond',
         serif;
 
-      font-size: clamp(22px, 5vw, 30px);
+      font-size: clamp(20px, 4vw, 30px);
 
       letter-spacing: 1px;
 
@@ -1078,6 +1177,46 @@
       }
 
 
+      /* STORY */
+
+      .childhood-story {
+
+        flex-direction: column;
+
+        gap: 35px;
+      }
+
+
+      .childhood-photo {
+
+        width: min(88vw, 360px);
+      }
+
+
+      .childhood-copy {
+
+        text-align: center;
+
+        max-width: 100%;
+      }
+
+
+      .childhood-copy h3 {
+
+        font-size: 42px;
+      }
+
+
+      .grown-up-line {
+
+        font-size: 22px;
+
+        padding: 0 10px;
+      }
+
+
+      /* PHOTOS */
+
       .photo-gallery {
 
         gap: 8px;
@@ -1107,13 +1246,21 @@
       }
 
 
+      /*
+        FULL WORD COUNTDOWN
+      */
+
       .countdown {
 
-        font-size: 21px;
+        font-size: 18px;
 
         letter-spacing: 0;
 
-        gap: 1px;
+        gap: 2px;
+
+        white-space: nowrap;
+
+        text-align: center;
       }
 
 
@@ -1133,7 +1280,9 @@
 
       .countdown {
 
-        font-size: 18px;
+        font-size: 15px;
+
+        letter-spacing: 0;
       }
 
 
@@ -1149,6 +1298,7 @@
       }
 
     }
+
   </style>
 
 </head>
@@ -1161,9 +1311,14 @@
        BACKGROUND MUSIC
        ================================================= -->
 
-  <audio id="weddingMusic" preload="auto" playsinline>
+  <audio
+    id="weddingMusic"
+    preload="auto"
+    playsinline>
 
-    <source src="wedding_song.mp3" type="audio/mpeg">
+    <source
+      src="wedding_song.mp3"
+      type="audio/mpeg">
 
   </audio>
 
@@ -1193,7 +1348,9 @@
 
           <div class="wax-seal">
 
-            <img src="wedding_logo.png" alt="SA">
+            <img
+              src="wedding_logo.png"
+              alt="SA">
 
           </div>
 
@@ -1228,7 +1385,10 @@
     <div class="card">
 
 
-      <img src="wedding_logo.png" class="hero-logo" alt="SA">
+      <img
+        src="wedding_logo.png"
+        class="hero-logo"
+        alt="SA">
 
 
       <div class="small">
@@ -1281,56 +1441,101 @@
 
 
   <!-- =================================================
-       OUR STORY / PHOTOS
+       OUR STORY
        ================================================= -->
 
   <section class="photos-section">
 
 
-    <div class="photos-heading">
+    <div class="story-intro">
 
 
-      <div class="small">
+      <div class="story-label">
 
-        A little glimpse of us
+        Once upon a time
 
-      </div>
-
-
-      <h2>
-
-        Our Story
-
-      </h2>
-
-
-      <div class="line">
       </div>
 
 
     </div>
 
 
+
+    <!-- BIG CHILDHOOD PHOTO -->
+
+    <div class="childhood-story">
+
+
+      <div class="childhood-photo">
+
+        <img
+          src="childhood.jpeg"
+          alt="Abanoub and Sandra as children">
+
+      </div>
+
+
+      <div class="childhood-copy">
+
+        <h3>
+
+          These two kids...<br>
+
+          are getting married.
+
+        </h3>
+
+      </div>
+
+
+    </div>
+
+
+
+    <!-- TRANSITION -->
+
+    <div class="grown-up-line">
+
+      <p>
+
+        Somehow, they grew up and found each other.
+
+      </p>
+
+      And somehow, those two kids became these two.
+
+    </div>
+
+
+
+    <!-- ADULT PHOTOS -->
+
     <div class="photo-gallery">
 
 
       <div class="photo-card">
 
-        <img src="photo1.jpeg" alt="Abanoub and Sandra">
+        <img
+          src="photo1.jpeg"
+          alt="Abanoub and Sandra">
 
       </div>
 
 
       <div class="photo-card">
 
-        <img src="photo2.jpeg" alt="Abanoub and Sandra">
+        <img
+          src="photo2.jpeg"
+          alt="Abanoub and Sandra">
 
       </div>
 
 
       <div class="photo-card">
 
-        <img src="photo3.jpeg" alt="Abanoub and Sandra">
+        <img
+          src="photo3.jpeg"
+          alt="Abanoub and Sandra">
 
       </div>
 
@@ -1340,7 +1545,7 @@
 
     <p class="photo-caption">
 
-      Two hearts, one beautiful journey.
+      And now, they're inviting you to their wedding.
 
     </p>
 
@@ -1403,7 +1608,10 @@
         </div>
 
 
-        <a class="btn" target="_blank" rel="noopener noreferrer"
+        <a
+          class="btn"
+          target="_blank"
+          rel="noopener noreferrer"
           href="https://maps.app.goo.gl/3K4YiD81AEA7aZye7?g_st=iw">
 
           View Location
@@ -1445,7 +1653,11 @@
         </div>
 
 
-        <a class="btn" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/gF9mvnfZWHD5pfDc8">
+        <a
+          class="btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://maps.app.goo.gl/gF9mvnfZWHD5pfDc8">
 
           View Location
 
@@ -1483,9 +1695,11 @@
     </div>
 
 
-    <div id="countdown" class="countdown">
+    <div
+      id="countdown"
+      class="countdown">
 
-      0d · 0h · 0m · 0s
+      0 Days · 0 Hours · 0 Minutes · 0 Seconds
 
     </div>
 
@@ -1541,6 +1755,7 @@
     const openingScreen =
       document.getElementById("openingScreen");
 
+
     const music =
       document.getElementById("weddingMusic");
 
@@ -1568,7 +1783,9 @@
 
       music.volume = 0.75;
 
-      const playPromise = music.play();
+
+      const playPromise =
+        music.play();
 
 
       if (playPromise !== undefined) {
@@ -1693,8 +1910,13 @@
         );
 
 
+      /*
+        FULL WORDS instead of:
+        d · h · m · s
+      */
+
       countdown.textContent =
-        `${days}d · ${hours}h · ${minutes}m · ${seconds}s`;
+        `${days} Days · ${hours} Hours · ${minutes} Minutes · ${seconds} Seconds`;
 
     }
 
