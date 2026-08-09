@@ -40,15 +40,10 @@
 
     body {
       margin: 0;
-
       color: #4d4038;
-
       background: #f8f5f0;
-
       font-family: 'Montserrat', sans-serif;
-
       font-weight: 300;
-
       overflow-x: hidden;
     }
 
@@ -78,9 +73,11 @@
       z-index: 99999;
 
       background:
-        radial-gradient(circle at 50% 45%,
+        radial-gradient(
+          circle at 50% 45%,
           rgba(255, 255, 255, .95),
-          transparent 42%),
+          transparent 42%
+        ),
         #f8f5f0;
 
       display: flex;
@@ -138,7 +135,9 @@
       perspective: 1000px;
 
       filter:
-        drop-shadow(0 18px 25px rgba(77, 64, 56, .12));
+        drop-shadow(
+          0 18px 25px rgba(77, 64, 56, .12)
+        );
     }
 
 
@@ -164,15 +163,6 @@
     }
 
 
-    /*
-      IMPORTANT:
-      The old linear-gradient was creating the
-      unwanted lines at the BOTTOM.
-
-      We are NOT using those gradients anymore.
-    */
-
-
     /* =================================================
        ENVELOPE TOP FLAP
        ================================================= */
@@ -190,10 +180,12 @@
       height: 105px;
 
       background:
-        linear-gradient(145deg,
+        linear-gradient(
+          145deg,
           #fffefa 0%,
           #fdf9f3 55%,
-          #f7f0e8 100%);
+          #f7f0e8 100%
+        );
 
       border-top: 1px solid #cdbfb2;
 
@@ -201,11 +193,12 @@
 
       border-right: 1px solid #cdbfb2;
 
-      clip-path: polygon(
-        0 0,
-        50% 100%,
-        100% 0
-      );
+      clip-path:
+        polygon(
+          0 0,
+          50% 100%,
+          100% 0
+        );
 
       z-index: 5;
 
@@ -216,11 +209,6 @@
         opacity .7s ease;
     }
 
-
-    /*
-      Subtle fold lines ONLY on the top flap.
-      These cannot appear at the bottom.
-    */
 
     .envelope-flap::before,
     .envelope-flap::after {
@@ -339,7 +327,8 @@
           #cf9b8a 100%
         );
 
-      border: 2px solid rgba(255, 255, 255, .55);
+      border:
+        2px solid rgba(255, 255, 255, .55);
 
       box-shadow:
         0 7px 15px rgba(126, 91, 76, .20),
@@ -372,7 +361,8 @@
 
       border-radius: 50%;
 
-      border: 1px solid rgba(255, 255, 255, .35);
+      border:
+        1px solid rgba(255, 255, 255, .35);
 
       box-shadow:
         inset 1px 1px 3px rgba(255, 255, 255, .35),
@@ -395,7 +385,8 @@
       object-fit: contain;
 
       filter:
-        brightness(.65) contrast(1.15);
+        brightness(.65)
+        contrast(1.15);
     }
 
 
@@ -415,7 +406,9 @@
     #openingScreen.opening .wax-seal {
 
       transform:
-        translateX(-50%) translateY(8px) scale(.85);
+        translateX(-50%)
+        translateY(8px)
+        scale(.85);
 
       opacity: 0;
     }
@@ -424,7 +417,8 @@
     #openingScreen.opening .envelope {
 
       transform:
-        translateY(-8px) scale(1.03);
+        translateY(-8px)
+        scale(1.03);
 
       opacity: 0;
     }
@@ -440,11 +434,15 @@
     @keyframes openingFade {
 
       0% {
-        transform: translateY(-10px) scale(1);
+        transform:
+          translateY(-10px)
+          scale(1);
       }
 
       100% {
-        transform: translateY(-25px) scale(1.03);
+        transform:
+          translateY(-25px)
+          scale(1.03);
       }
     }
 
@@ -457,7 +455,9 @@
 
       margin-top: 28px;
 
-      font-family: 'Montserrat', sans-serif;
+      font-family:
+        'Montserrat',
+        sans-serif;
 
       font-size: 10px;
 
@@ -663,9 +663,15 @@
        STORY SECTION
        ================================================= */
 
+    .photos-section {
+
+      background: #fffdf9;
+    }
+
+
     .story-intro {
 
-      margin-bottom: 35px;
+      margin-bottom: 30px;
     }
 
 
@@ -677,13 +683,19 @@
 
       text-transform: uppercase;
 
-      color: #8f7e72;
+      color: #9d8b80;
     }
 
 
+    /* =================================================
+       CHILDHOOD STORY
+       ================================================= */
+
     .childhood-story {
 
-      max-width: 850px;
+      width: 100%;
+
+      max-width: 900px;
 
       margin: 0 auto 45px;
 
@@ -693,24 +705,26 @@
 
       justify-content: center;
 
-      gap: 60px;
+      gap: 55px;
+
+      text-align: left;
     }
 
 
     .childhood-photo {
 
-      width: 340px;
+      width: 390px;
 
       flex-shrink: 0;
 
+      background: #eee7df;
+
       padding: 10px;
 
-      background: #fff;
-
       box-shadow:
-        0 15px 35px rgba(77, 64, 56, .14);
+        0 15px 35px rgba(77, 64, 56, .13);
 
-      transform: rotate(-2deg);
+      transform: rotate(-1.5deg);
     }
 
 
@@ -728,9 +742,7 @@
 
     .childhood-copy {
 
-      text-align: left;
-
-      max-width: 380px;
+      max-width: 400px;
     }
 
 
@@ -740,7 +752,7 @@
         'Cormorant Garamond',
         serif;
 
-      font-size: 48px;
+      font-size: clamp(38px, 5vw, 58px);
 
       font-weight: 400;
 
@@ -752,47 +764,43 @@
     }
 
 
+    /* =================================================
+       GROWN UP TRANSITION
+       ================================================= */
+
     .grown-up-line {
 
-      max-width: 650px;
+      margin: 45px auto 35px;
 
-      margin: 0 auto 45px;
+      max-width: 700px;
+
+      padding: 0 15px;
 
       font-family:
         'Cormorant Garamond',
         serif;
 
-      font-size: 25px;
+      font-size: 24px;
 
       font-style: italic;
 
-      line-height: 1.5;
+      line-height: 1.45;
 
       color: #76685e;
+
+      text-align: center;
     }
 
 
     .grown-up-line p {
 
-      margin: 0 0 5px;
+      margin: 0 0 8px;
     }
 
 
     /* =================================================
-       PHOTO SECTION
+       PHOTO GALLERY
        ================================================= */
-
-    .photos-section {
-
-      background: #fffdf9;
-    }
-
-
-    .photos-heading {
-
-      margin-bottom: 35px;
-    }
-
 
     .photo-gallery {
 
@@ -829,7 +837,8 @@
       opacity: 0;
 
       transform:
-        translateY(35px) scale(.96);
+        translateY(35px)
+        scale(.96);
 
       animation:
         photoReveal .9s ease forwards;
@@ -879,7 +888,8 @@
         opacity: 0;
 
         transform:
-          translateY(35px) scale(.96);
+          translateY(35px)
+          scale(.96);
       }
 
       to {
@@ -887,7 +897,8 @@
         opacity: 1;
 
         transform:
-          translateY(0) scale(1);
+          translateY(0)
+          scale(1);
       }
     }
 
@@ -1014,7 +1025,8 @@
         'Cormorant Garamond',
         serif;
 
-      font-size: clamp(20px, 4vw, 30px);
+      font-size:
+        clamp(21px, 4vw, 30px);
 
       letter-spacing: 1px;
 
@@ -1026,7 +1038,7 @@
 
       align-items: center;
 
-      gap: 3px;
+      gap: 5px;
 
       width: 100%;
 
@@ -1074,6 +1086,8 @@
 
     @media (max-width: 600px) {
 
+
+      /* ENVELOPE */
 
       .envelope-wrapper {
 
@@ -1125,6 +1139,8 @@
       }
 
 
+      /* HERO */
+
       .hero {
 
         min-height: 100svh;
@@ -1164,6 +1180,8 @@
       }
 
 
+      /* SECTIONS */
+
       section {
 
         padding:
@@ -1177,45 +1195,82 @@
       }
 
 
-      /* STORY */
+      /* CHILDHOOD STORY */
+
+      .story-intro {
+
+        margin-bottom: 22px;
+      }
+
+
+      .story-label {
+
+        font-size: 9px;
+
+        letter-spacing: 4px;
+      }
+
 
       .childhood-story {
 
         flex-direction: column;
 
-        gap: 35px;
+        gap: 25px;
+
+        margin-bottom: 30px;
+
+        text-align: center;
       }
 
 
       .childhood-photo {
 
-        width: min(88vw, 360px);
+        width: min(88vw, 350px);
+
+        padding: 8px;
+
+        transform: rotate(-1deg);
       }
 
 
       .childhood-copy {
 
-        text-align: center;
-
         max-width: 100%;
+
+        padding: 0 5px;
       }
 
 
       .childhood-copy h3 {
 
-        font-size: 42px;
+        font-size: 37px;
+
+        line-height: 1.05;
       }
 
+
+      /* TRANSITION */
 
       .grown-up-line {
 
-        font-size: 22px;
+        margin: 35px auto 28px;
 
-        padding: 0 10px;
+        padding:
+          0 15px;
+
+        font-size: 17px;
+
+        line-height: 1.35;
       }
 
 
-      /* PHOTOS */
+      .grown-up-line p {
+
+        margin-bottom: 5px;
+      }
+
+
+      /* ADULT PHOTOS */
 
       .photo-gallery {
 
@@ -1237,8 +1292,14 @@
       .photo-caption {
 
         font-size: 21px;
+
+        line-height: 1.35;
+
+        padding: 0 10px;
       }
 
+
+      /* EVENTS */
 
       .event {
 
@@ -1246,9 +1307,7 @@
       }
 
 
-      /*
-        FULL WORD COUNTDOWN
-      */
+      /* COUNTDOWN */
 
       .countdown {
 
@@ -1259,10 +1318,10 @@
         gap: 2px;
 
         white-space: nowrap;
-
-        text-align: center;
       }
 
+
+      /* FOOTER */
 
       footer h2 {
 
@@ -1282,7 +1341,7 @@
 
         font-size: 15px;
 
-        letter-spacing: 0;
+        gap: 1px;
       }
 
 
@@ -1295,6 +1354,20 @@
       .envelope-wrapper {
 
         transform: scale(.92);
+      }
+
+
+      .childhood-copy h3 {
+
+        font-size: 34px;
+      }
+
+
+      .grown-up-line {
+
+        font-size: 16px;
+
+        padding: 0 10px;
       }
 
     }
@@ -1771,18 +1844,11 @@
 
 
       /*
-        IMPORTANT:
-
-        play() happens DIRECTLY inside the
-        user's click/touch event.
-
-        This is important for iPhone Safari,
-        because Safari blocks audio that isn't
-        started from a user interaction.
+        Start music directly from the user's
+        interaction for iPhone Safari.
       */
 
       music.volume = 0.75;
-
 
       const playPromise =
         music.play();
@@ -1808,9 +1874,8 @@
 
 
       /*
-        Give the envelope animation time to
-        finish, then completely remove the
-        opening screen.
+        Remove opening screen after
+        animation finishes.
       */
 
       setTimeout(function () {
@@ -1839,7 +1904,9 @@
         openInvitation();
 
       },
-      { passive: false }
+      {
+        passive: false
+      }
     );
 
 
@@ -1888,24 +1955,30 @@
 
       const hours =
         Math.floor(
-          (distance %
-            (1000 * 60 * 60 * 24)) /
+          (
+            distance %
+            (1000 * 60 * 60 * 24)
+          ) /
           (1000 * 60 * 60)
         );
 
 
       const minutes =
         Math.floor(
-          (distance %
-            (1000 * 60 * 60)) /
+          (
+            distance %
+            (1000 * 60 * 60)
+          ) /
           (1000 * 60)
         );
 
 
       const seconds =
         Math.floor(
-          (distance %
-            (1000 * 60)) /
+          (
+            distance %
+            (1000 * 60)
+          ) /
           1000
         );
 
